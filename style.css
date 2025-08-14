@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  color: white;
+}
+
+h1 {
+  margin-top: 1rem;
+  font-size: 3rem;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.container {
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5vmin;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  width: min(60vmin, 90%);
+  height: min(60vmin, 90%);
+}
+
+
+.box {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 1rem;
+  border: none;
+  font-size: 8vmin;
+  font-weight: bold;
+  color: #ff5f6d;
+  background-color: #ffffc7;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+
+.box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.box:active {
+  transform: scale(0.95);
+}
+
+#reset-btn,
+#new-btn {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: white;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#reset-btn:hover,
+#new-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 81, 47, 0.6);
+}
+
+#msg {
+  color: #fff;
+  font-size: 5vmin;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  animation: pop 0.5s ease-in-out;
+  text-align: center;
+  background-color: green;
+    height: 40px;
+    width: 500px;
+    border-radius: 20px;
+}
+
+.msg-container {
+  height: 100vmin;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.hide {
+  display: none;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Winning cell animation */
+.winner {
+  background-color: #ffeb3b !important;
+  animation: blink 0.6s alternate infinite;
+}
+
+@keyframes blink {
+  from { box-shadow: 0 0 10px #ffeb3b; }
+  to { box-shadow: 0 0 25px #ffeb3b; }
+}
+
+
